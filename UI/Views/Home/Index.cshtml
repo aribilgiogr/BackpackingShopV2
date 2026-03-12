@@ -1,0 +1,65 @@
+﻿@model UI.Models.HomeIndexViewModel
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<div class="row">
+    <div class="col-md-3">
+        <h5>Categories</h5>
+        <div class="list-group list-group-flush">
+            @foreach (var category in Model.Categories)
+            {
+                <a href="@Url.Action("index", "home", new {@categoryId=category.Id})" class="list-group-item list-group-item-action">@category.Name</a>
+            }
+        </div>
+        <hr />
+        <h5>Brands</h5>
+        <div class="list-group list-group-flush">
+            @foreach (var brand in Model.Brands)
+            {
+                <a href="@Url.Action("index", "home", new {brandId=brand.Id})" class="list-group-item list-group-item-action">@brand.Name</a>
+            }
+        </div>
+    </div>
+    <div class="col-md-9">
+        <h5>Products</h5>
+        <hr />
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var item in Model.Products)
+            {
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="@item.CoverImageUrl" class="card-img-top" alt="@item.Title">
+                        <div class="card-body">
+                            <h5 class="card-title">@item.Title</h5>
+                            <h6 class="text-muted">
+                                <a href="@Url.Action("index", "home", new { categoryId = item.CategoryId })">
+                                    @item.CategoryName
+                                </a> |
+                                <a href="@Url.Action("index", "home", new { brandId = item.BrandId })">
+                                    @item.BrandName
+                                </a>
+                            </h6>
+                            @if (item.Price == item.DiscountedPrice)
+                            {
+                                <p>
+                                    <strong>₺@item.Price</strong>
+                                </p>
+                            }
+                            else
+                            {
+                                <p>
+                                    <del class="text-danger">₺@item.Price.ToString("0.00")</del>
+                                    <strong>₺@item.DiscountedPrice.ToString("0.00")</strong>
+                                </p>
+                            }
+                            <a href="@Url.Action("details", "home", new {@id=item.Id})" class="btn btn-outline-primary btn-sm">Detail</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
